@@ -55,19 +55,19 @@ Players without the permission or without enough XP get a chat message instead. 
 
 ## Building from source
 
-Requires JDK 25 and Maven.
+Requires JDK 25. The Gradle wrapper is included, so no Gradle install is needed.
 
 ```sh
 git clone https://github.com/HoneyBerries/XPBottling.git
 cd XPBottling
-mvn clean package
+./gradlew build
 ```
 
-The jar is written to `target/xp-bottling-<version>.jar`.
+The jar is written to `build/libs/xp-bottling-<version>.jar` (on Windows, use `gradlew.bat build`).
 
 ## Releases
 
-Pushing to `main` runs the [publish workflow](.github/workflows/publish.yml). If the version in `pom.xml` has not been released yet, it builds the plugin, publishes it to Modrinth and creates a GitHub release. Bump the version in `pom.xml` and `plugin.yml` to cut a new release.
+Pushing to `main` runs the [publish workflow](.github/workflows/publish.yml). If the `plugin_version` in `gradle.properties` has not been released yet, it builds the plugin, publishes it to Modrinth and creates a GitHub release. Bump the version in `gradle.properties` (`plugin_version`) and `plugin.yml` to cut a new release.
 
 ## Contributing
 
